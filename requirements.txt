@@ -1,0 +1,41 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# LogistiQ Requirements
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── LangChain core ────────────────────────────────────────────────────────────
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-community>=0.3.0
+langchain-google-genai>=2.0.0
+
+# ── LLM (Gemini) ──────────────────────────────────────────────────────────────
+google-generativeai>=0.8.0
+
+# ── Embeddings (local BAAI/bge-m3) ───────────────────────────────────────────
+langchain-huggingface>=1.0.0
+sentence-transformers>=3.0.0
+# torch: install with CUDA wheel separately:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu121
+
+# ── Vector store (Qdrant) ─────────────────────────────────────────────────────
+langchain-qdrant>=0.2.0
+qdrant-client>=1.9.0
+
+# ── Relational DB (PostgreSQL) ────────────────────────────────────────────────
+sqlalchemy>=2.0.0
+psycopg2-binary>=2.9.0
+
+# ── Document parsing ──────────────────────────────────────────────────────────
+# Docling: unified DOCX + PDF → Markdown (IBM)
+docling>=2.0.0
+
+# ── Data processing ───────────────────────────────────────────────────────────
+pandas>=2.0.0
+openpyxl>=3.1.0          # Excel support for pandas
+tqdm>=4.66.0             # Progress bars
+tabulate>=0.9.0          # Format SQL results as tables
+
+# ── Utilities ────────────────────────────────────────────────────────────────
+python-dotenv>=1.0.0
+colorama>=0.4.6          # Colored CLI output
+Pillow>=10.0.0           # Image handling
