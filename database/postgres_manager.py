@@ -12,6 +12,7 @@ from sqlalchemy import create_engine, text, inspect
 from sqlalchemy.engine import Engine
 
 import config
+from database.sql_guard import validate_select_only
 
 
 # ─── Full CSV column → SQL type mapping ───────────────────────────────────────
@@ -148,13 +149,15 @@ class PostgresManager:
     def execute_sql(self, sql: str) -> list[dict]:
         """
         Execute a SELECT query and return results as list of dicts.
-        Automatically appends LIMIT if not present.
+        Rejects anything but a single SELECT (database/sql_guard.py), runs it in a
+        READ ONLY transaction, and appends LIMIT if not present.
         """
-        safe_sql = sql.strip().rstrip(";")
+        safe_sql = validate_select_only(sql)
         if "limit" not in safe_sql.lower():
             safe_sql += f" LIMIT {config.SQL_ROW_LIMIT}"
 
         with self.engine.connect() as conn:
+            conn.execute(text("SET TRANSACTION READ ONLY"))
             result = conn.execute(text(safe_sql))
             rows = result.mappings().all()
             return [dict(row) for row in rows]
